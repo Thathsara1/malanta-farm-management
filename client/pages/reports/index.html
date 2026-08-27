@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reports - Malanta Farm Management System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<div class="app-sidebar" id="app-sidebar"></div>
+
+<div class="app-main">
+  <div class="app-topbar" id="app-topbar"></div>
+
+  <div class="card p-3 mb-3">
+    <h5 class="mb-3">Generate Report</h5>
+    <div class="row g-2 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label">Report Type</label>
+        <select class="form-select" id="reportType">
+          <option value="sales">Sales Report</option>
+          <option value="commission">Commission Report (Daily)</option>
+          <option value="expense">Expense Report</option>
+          <option value="salary">Salary Report</option>
+          <option value="outstanding">Outstanding Balance Report</option>
+          <option value="profit">Profit Report</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">From</label>
+        <input type="date" class="form-control" id="reportFrom">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">To</label>
+        <input type="date" class="form-control" id="reportTo">
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <button class="btn btn-secondary flex-fill" onclick="generateReport('json')"><i class="fa-solid fa-eye"></i> View</button>
+        <button class="btn btn-danger" onclick="generateReport('pdf')" title="Export PDF"><i class="fa-solid fa-file-pdf"></i></button>
+        <button class="btn btn-success" onclick="generateReport('excel')" title="Export Excel"><i class="fa-solid fa-file-excel"></i></button>
+        <button class="btn btn-outline-secondary" onclick="window.print()" title="Print"><i class="fa-solid fa-print"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-3">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle" id="reportTable">
+        <thead><tr id="reportHead"></tr></thead>
+        <tbody id="reportBody"><tr><td class="text-center text-muted">Select a report and click "View"</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/vendor/sweetalert2/sweetalert2.all.min.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/layout.js"></script>
+<script src="/assets/js/reports.js"></script>
+</body>
+</html>

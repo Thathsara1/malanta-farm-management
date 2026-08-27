@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Salary - Malanta Farm Management System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<div class="app-sidebar" id="app-sidebar"></div>
+
+<div class="app-main">
+  <div class="app-topbar" id="app-topbar"></div>
+
+  <div class="card p-3 mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h5 class="mb-0">Advance & Leave Log</h5>
+      <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#transactionModal" onclick="openNewTransaction()">
+        <i class="fa-solid fa-plus"></i> Add Entry
+      </button>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-md-4">
+        <select class="form-select" id="logFilterEmployee" onchange="loadTransactions()">
+          <option value="">All Employees</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <input type="month" class="form-control" id="logFilterMonth" onchange="loadTransactions()">
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle">
+        <thead><tr><th>Date</th><th>Employee</th><th>Type</th><th class="text-end">Amount</th><th>Remarks</th><th></th></tr></thead>
+        <tbody id="transactionBody"></tbody>
+        <tfoot>
+          <tr class="fw-semibold">
+            <td colspan="2">Totals (filtered)</td>
+            <td></td>
+            <td class="text-end"><span id="logTotalAdvance">Rs. 0.00</span> adv / <span id="logTotalLeave" class="text-info">Rs. 0.00</span> leave</td>
+            <td colspan="2"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="card p-3 mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h5 class="mb-0">This Month's Salary Due <span class="text-muted small">(live — updates as you log advances/leaves)</span></h5>
+      <input type="month" class="form-control" id="dueMonthFilter" style="width:180px;">
+    </div>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>Employee</th><th class="text-end">Basic Salary</th><th class="text-end">Advances Logged</th><th class="text-end">Leave Deductions</th><th class="text-end">Estimated Due</th><th>Status</th></tr></thead>
+        <tbody id="dueOverviewBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card p-3 mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <h5 class="mb-0">Salary Management</h5>
+      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#salaryModal" onclick="openNewSalary()">
+        <i class="fa-solid fa-plus"></i> Process Salary
+      </button>
+    </div>
+  </div>
+
+  <div class="card p-3">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr><th>Employee</th><th>Month</th><th>Basic</th><th>Bonus</th><th>Deductions</th><th>Net Salary</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="salaryBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Salary Modal -->
+<div class="modal fade" id="salaryModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Process Salary</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="salaryForm">
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Employee</label>
+              <select class="form-select" id="salaryEmployee" required onchange="prefillBasicSalary()"></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Month</label>
+              <input type="month" class="form-control" id="salaryMonth" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Basic Salary</label>
+              <input type="number" step="0.01" class="form-control" id="salaryBasic" required oninput="calcNetSalary()">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Bonus</label>
+              <input type="number" step="0.01" class="form-control" id="salaryBonus" value="0" oninput="calcNetSalary()">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Advance Salary</label>
+              <input type="number" step="0.01" class="form-control" id="salaryAdvance" value="0" oninput="calcNetSalary()">
+              <div class="form-text">Auto-filled from the Advance & Leave Log for this employee/month. Adjust if needed.</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Leave Deduction</label>
+              <input type="number" step="0.01" class="form-control" id="salaryLeaveDeduction" value="0" oninput="calcNetSalary()">
+              <div class="form-text">Auto-filled from the Advance & Leave Log for this employee/month. Adjust if needed.</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Late Deduction</label>
+              <input type="number" step="0.01" class="form-control" id="salaryLateDeduction" value="0" oninput="calcNetSalary()">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Other Deduction</label>
+              <input type="number" step="0.01" class="form-control" id="salaryOtherDeduction" value="0" oninput="calcNetSalary()">
+            </div>
+            <div class="col-12">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <label class="form-label mb-0">Additional Deductions <span class="text-muted small">(optional, e.g. uniform, damages, loan repayment)</span></label>
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="addExtraDeductionRow()"><i class="fa-solid fa-plus"></i> Add Deduction</button>
+              </div>
+              <table class="table table-sm" id="extraDeductionsTable" style="display:none;">
+                <thead><tr><th>Description</th><th style="width:160px;">Amount</th><th style="width:40px;"></th></tr></thead>
+                <tbody id="extraDeductionsBody"></tbody>
+              </table>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Remarks</label>
+              <input type="text" class="form-control" id="salaryRemarks">
+            </div>
+            <div class="col-12 text-end">
+              <h5>Net Salary: <span id="netSalaryDisplay" class="text-success">Rs. 0.00</span></h5>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Salary Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Add Advance/Leave Entry Modal -->
+<div class="modal fade" id="transactionModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add Advance / Leave Entry</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="transactionForm">
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label">Employee</label>
+            <select class="form-select" id="txnEmployee" required></select>
+          </div>
+          <div class="row">
+            <div class="col-6 mb-2">
+              <label class="form-label">Date</label>
+              <input type="date" class="form-control" id="txnDate" required>
+            </div>
+            <div class="col-6 mb-2">
+              <label class="form-label">Type</label>
+              <select class="form-select" id="txnType" required>
+                <option value="advance">Advance Payment</option>
+                <option value="leave">Leave Deduction</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Amount</label>
+            <input type="number" step="0.01" class="form-control" id="txnAmount" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Remarks</label>
+            <input type="text" class="form-control" id="txnRemarks" placeholder="e.g. Requested for family emergency">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/vendor/sweetalert2/sweetalert2.all.min.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/layout.js"></script>
+<script src="/assets/js/salary.js"></script>
+</body>
+</html>

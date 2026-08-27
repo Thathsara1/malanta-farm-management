@@ -1,0 +1,244 @@
+/* ============================================================
+   Malanta Farm Management System - Global Styles
+   ============================================================ */
+
+:root {
+  --primary: #d97706;      /* warm amber - farm/poultry feel */
+  --primary-dark: #b45309;
+  --secondary: #16a34a;    /* green - profit/growth */
+  --danger: #dc2626;
+  --dark: #1f2937;
+  --sidebar-width: 250px;
+  --radius: 12px;
+}
+
+body {
+  background-color: #f4f6f9;
+  font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ---------------- Dark Mode ---------------- */
+body.dark-mode {
+  background-color: #10151c;
+  color: #e5e7eb;
+}
+body.dark-mode .card,
+body.dark-mode .app-topbar {
+  background-color: #1a2230 !important;
+  color: #e5e7eb;
+  border-color: #2a3444;
+}
+body.dark-mode .app-sidebar {
+  background: linear-gradient(180deg, #0d1117 0%, #05070a 100%);
+}
+body.dark-mode .text-muted { color: #9ca3af !important; }
+body.dark-mode .text-dark { color: #e5e7eb !important; }
+body.dark-mode hr { border-color: #2a3444; }
+
+body.dark-mode .table {
+  color: #e5e7eb;
+  --bs-table-color: #e5e7eb;
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: #1f2937;
+  --bs-table-hover-bg: #232d3d;
+  --bs-table-border-color: #2a3444;
+}
+body.dark-mode .table thead { color: #d1d5db; }
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background-color: #1a2230;
+  border-color: #2a3444;
+  color: #e5e7eb;
+}
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+  background-color: #1a2230;
+  color: #e5e7eb;
+  border-color: var(--primary);
+}
+body.dark-mode .form-control::placeholder { color: #6b7280; }
+body.dark-mode .form-label { color: #d1d5db; }
+body.dark-mode .form-text { color: #9ca3af; }
+body.dark-mode .input-group-text {
+  background-color: #232d3d;
+  border-color: #2a3444;
+  color: #d1d5db;
+}
+
+body.dark-mode .modal-content {
+  background-color: #1a2230;
+  color: #e5e7eb;
+  border-color: #2a3444;
+}
+body.dark-mode .modal-header,
+body.dark-mode .modal-footer {
+  border-color: #2a3444;
+}
+body.dark-mode .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+body.dark-mode .btn-outline-secondary,
+body.dark-mode .btn-outline-primary,
+body.dark-mode .btn-outline-danger,
+body.dark-mode .btn-outline-success,
+body.dark-mode .btn-outline-warning {
+  color: #e5e7eb;
+}
+body.dark-mode .btn-light {
+  background-color: #232d3d;
+  border-color: #2a3444;
+  color: #e5e7eb;
+}
+body.dark-mode .bg-light { background-color: #232d3d !important; }
+
+body.dark-mode .border { border-color: #2a3444 !important; }
+body.dark-mode .dropdown-menu {
+  background-color: #1a2230;
+  border-color: #2a3444;
+}
+body.dark-mode .dropdown-item { color: #e5e7eb; }
+body.dark-mode .dropdown-item:hover { background-color: #232d3d; color: #e5e7eb; }
+
+body.dark-mode .alert-light {
+  background-color: #232d3d;
+  border-color: #2a3444;
+  color: #e5e7eb;
+}
+
+body.dark-mode ::-webkit-scrollbar { width: 10px; height: 10px; }
+body.dark-mode ::-webkit-scrollbar-track { background: #10151c; }
+body.dark-mode ::-webkit-scrollbar-thumb { background: #2a3444; border-radius: 6px; }
+
+/* ---------------- Sidebar ---------------- */
+.app-sidebar {
+  width: var(--sidebar-width);
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--dark) 0%, #111827 100%);
+  color: #fff;
+  position: fixed;
+  top: 0; left: 0;
+  padding-top: 1rem;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.app-sidebar .brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 0.5rem 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary);
+}
+
+.app-sidebar .nav-link {
+  color: #d1d5db;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  margin: 0.15rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.app-sidebar .nav-link:hover,
+.app-sidebar .nav-link.active {
+  background-color: rgba(217, 119, 6, 0.15);
+  color: var(--primary);
+}
+
+.app-main {
+  margin-left: var(--sidebar-width);
+  padding: 1.5rem 2rem 3rem;
+  min-height: 100vh;
+}
+
+@media (max-width: 991px) {
+  .app-sidebar { transform: translateX(-100%); }
+  .app-sidebar.show { transform: translateX(0); }
+  .app-main { margin-left: 0; }
+}
+
+/* ---------------- Topbar ---------------- */
+.app-topbar {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 0.85rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------------- Cards / KPIs ---------------- */
+.kpi-card {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  transition: transform 0.15s ease;
+}
+.kpi-card:hover { transform: translateY(-3px); }
+
+.kpi-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+
+.card {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* ---------------- Buttons ---------------- */
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+/* ---------------- Login Page ---------------- */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #d97706 0%, #92400e 100%);
+}
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 16px;
+  padding: 2.5rem;
+}
+
+/* ---------------- Misc ---------------- */
+.badge-status-active { background-color: #dcfce7; color: #166534; }
+.badge-status-inactive { background-color: #fee2e2; color: #991b1b; }
+.badge-status-pending { background-color: #fef3c7; color: #92400e; }
+.badge-status-paid { background-color: #dcfce7; color: #166534; }
+
+.table-invoice-items input { min-width: 90px; }
+
+.loading-overlay {
+  position: fixed; inset: 0;
+  background: rgba(255,255,255,0.75);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2000;
+}
+
+@media print {
+  .app-sidebar, .app-topbar, .no-print { display: none !important; }
+  .app-main { margin-left: 0 !important; }
+}

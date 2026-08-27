@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - Malanta Farm Management System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<div class="app-sidebar" id="app-sidebar"></div>
+
+<div class="app-main">
+  <div class="app-topbar" id="app-topbar"></div>
+
+  <!-- KPI Cards -->
+  <div class="row g-3 mb-3" id="kpiRow">
+    <!-- filled by JS -->
+  </div>
+
+  <!-- Charts -->
+  <div class="row g-3 mb-3">
+    <div class="col-lg-8">
+      <div class="card p-3 h-100">
+        <h6 class="mb-3">Daily Sales (Last 30 Days)</h6>
+        <canvas id="dailySalesChart" height="90"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card p-3 h-100">
+        <h6 class="mb-3">Expenses by Category (This Month)</h6>
+        <canvas id="expenseChart" height="90"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-6">
+      <div class="card p-3 h-100">
+        <h6 class="mb-3">Monthly Sales Trend</h6>
+        <canvas id="monthlySalesChart" height="100"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card p-3 h-100">
+        <h6 class="mb-3">Top Selling Chicken Type (Kg)</h6>
+        <canvas id="chickenTypeChart" height="100"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tables -->
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="card p-3">
+        <h6 class="mb-3">Recent Deliveries</h6>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead><tr><th>Invoice</th><th>Shop</th><th>Date</th><th class="text-end">Amount</th></tr></thead>
+            <tbody id="recentDeliveriesBody"><tr><td colspan="4" class="text-center text-muted">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card p-3">
+        <h6 class="mb-3">Top Customers</h6>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead><tr><th>Shop</th><th class="text-end">Total Purchases</th></tr></thead>
+            <tbody id="topCustomersBody"><tr><td colspan="2" class="text-center text-muted">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-1">
+    <div class="col-lg-6">
+      <div class="card p-3">
+        <h6 class="mb-3">Recent Expenses</h6>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead><tr><th>Date</th><th>Category</th><th class="text-end">Amount</th></tr></thead>
+            <tbody id="recentExpensesBody"><tr><td colspan="3" class="text-center text-muted">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card p-3">
+        <h6 class="mb-3">Upcoming Salary Dates</h6>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead><tr><th>Employee</th><th>Position</th><th>Day of Month</th><th class="text-end">Basic Salary</th></tr></thead>
+            <tbody id="upcomingSalaryBody"><tr><td colspan="4" class="text-center text-muted">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/vendor/sweetalert2/sweetalert2.all.min.js"></script>
+<script src="/assets/vendor/chartjs/chart.umd.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/layout.js"></script>
+<script src="/assets/js/dashboard.js"></script>
+</body>
+</html>

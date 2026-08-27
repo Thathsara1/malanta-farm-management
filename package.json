@@ -1,0 +1,61 @@
+{
+  "name": "malanta-farm-management-system",
+  "version": "1.0.0",
+  "description": "Complete Malanta Farm Management System - Node.js, Express, MySQL, JWT Auth",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "nodemon server/app.js",
+    "electron": "electron electron/main.js",
+    "electron:build": "electron-builder"
+  },
+  "keywords": ["malanta-farm", "inventory", "poultry", "management-system"],
+  "author": "Thathsara",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.1",
+    "mysql2": "^3.11.0",
+    "pdfkit": "^0.15.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4",
+    "electron": "^31.3.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.thathsara.malantafarm",
+    "productName": "Malanta Farm Management System",
+    "files": [
+      "server/**/*",
+      "client/**/*",
+      "electron/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "server/database",
+        "to": "database"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "client/assets/images/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
